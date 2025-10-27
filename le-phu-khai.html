@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phân tích Thương hiệu YAKULT</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tải font Inter từ Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Cấu hình Tailwind tùy chỉnh -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'yakult-red': '#E60012',
+                        'yakult-cream': '#FFFBEB',
+                        'yakult-beige': '#F7F3E8',
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        '4xl': '2rem',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- CSS tùy chỉnh cho slide -->
+    <style>
+        body {
+            font-family: 'inter', sans-serif;
+            overflow: hidden;
+            background-color: #F7F3E8; /* Màu be mặc định */
+        }
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            opacity: 0;
+            transition: all 0.4s ease-in-out;
+            transform: translateX(100%);
+            padding: 4rem; /* 64px */
+        }
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .slide.previous {
+            transform: translateX(-100%);
+        }
+        /* Hiệu ứng gợn sóng tinh tế (Mô phỏng chất lỏng) */
+        .wave-bg {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 30%;
+            overflow: hidden;
+            z-index: 0;
+        }
+        .wave-bg::before, .wave-bg::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            min-width: 300vw;
+            min-height: 300vw;
+            background-color: white;
+            animation-name: rotate;
+            animation-iteration-count: infinite;
+            animation-timing-function: linear;
+        }
+        .wave-bg::before {
+            bottom: 15px;
+            border-radius: 45%;
+            animation-duration: 10s;
+        }
+        .wave-bg::after {
+            bottom: 10px;
+            opacity: .5;
+            border-radius: 47%;
+            animation-duration: 10s;
+        }
+        @keyframes rotate {
+            0% {
+                transform: translate(-50%, 0) rotateZ(0deg);
+            }
+            50% {
+                transform: translate(-50%, -2%) rotateZ(180deg);
+            }
+            100% {
+                transform: translate(-50%, 0%) rotateZ(360deg);
+            }
+        }
+    </style>
+</head>
+<body class="relative w-full h-screen overflow-hidden">
+
+    <!-- SLIDE 1: Trang bìa -->
+    <div id="slide-0" class="slide active flex flex-col justify-center items-center text-center bg-yakult-red text-white p-8 md:p-16">
+        <div class="relative z-10">
+            <h1 class="text-6xl md:text-8xl font-black tracking-tighter" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.1);">YAKULT</h1>
+            <p class="mt-4 text-2xl md:text-3xl font-light">Phân tích Chi tiết Thương hiệu</p>
+        </div>
+        <!-- Vòng tròn trang trí -->
+        <div class="absolute top-1/4 left-1/4 w-32 h-32 bg-white/10 rounded-full animate-pulse"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-48 h-48 bg-white/10 rounded-full animate-pulse-slow" style="animation-delay: 1s;"></div>
+    </div>
+
+    <!-- SLIDE 2: Thông tin Nhãn hàng -->
+    <div id="slide-1" class="slide grid grid-cols-1 md:grid-cols-2 gap-12 items-center bg-yakult-cream">
+        <div class="z-10">
+            <h2 class="text-xl font-bold text-yakult-red uppercase tracking-widest">01.</h2>
+            <h1 class="text-4xl md:text-6xl font-black text-gray-900 mt-2">Nhãn hàng YAKULT</h1>
+            <div class="mt-8 space-y-4 text-lg text-gray-700">
+                <p class="flex items-start">
+                    <span class="text-yakult-red mr-3 mt-1">►</span>
+                    Ra đời năm 1935 tại Nhật Bản bởi Tiến sĩ Minoru Shirota.
+                </p>
+                <p class="flex items-start">
+                    <span class="text-yakult-red mr-3 mt-1">►</span>
+                    Triết lý "Kencho Choju" - Ruột khỏe mạnh dẫn đến trường thọ.
+                </p>
+                <p class="flex items-start">
+                    <span class="text-yakult-red mr-3 mt-1">►</span>
+                    Thông điệp cốt lõi: Hàng tỷ lợi khuẩn L. casei Shirota hỗ trợ hệ tiêu hóa và miễn dịch.
+                </p>
+            </div>
+        </div>
+        <!-- Thẻ trang trí -->
+        <div class="relative z-10 flex justify-center items-center h-full">
+            <div class="bg-white p-10 rounded-4xl shadow-2xl text-center transform rotate-3 hover:rotate-0 transition-transform duration-300">
+                <img src="https://placehold.co/100x200/E60012/white?text=YAKULT" 
+                     onerror="this.src='https://placehold.co/100x200/E60012/white?text=Yakult\nBottle'" 
+                     alt="Hình ảnh chai Yakult" 
+                     class="h-48 w-auto mx-auto -mt-24 mb-4 drop-shadow-lg">
+                <p class="text-xl font-bold text-gray-800">Biểu tượng</p>
+                <p class="text-7xl font-black text-yakult-red">65ml</p>
+                <p class="text-lg text-gray-600">với hơn 6.5 tỷ lợi khuẩn</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 3: Khách hàng tiềm năng -->
+    <div id="slide-2" class="slide flex flex-col justify-center bg-white">
+        <h2 class="text-xl font-bold text-yakult-red uppercase tracking-widest text-center">02.</h2>
+        <h1 class="text-4xl md:text-6xl font-black text-gray-900 mt-2 text-center">Khách hàng Tiềm năng</h1>
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Thẻ 1 -->
+            <div class="bg-yakult-beige p-6 rounded-3xl shadow-lg hover:shadow-2xl transition-shadow duration-300">
+                <div class="text-yakult-red">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-2.13l-2.094 2.093a3 3 0 00-2.121.879l-2.093-2.093a3 3 0 00-5.356 2.13V20H7m10 0v-2a3 3 0 00-3-3m0 0a3 3 0 00-3 3v2m3-3a3 3 0 01-3-3V6a3 3 0 013-3h.01a3 3 0 013 3v8a3 3 0 01-3 3z" />
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mt-4">Gia đình & Trẻ nhỏ</h3>
+                <p class="text-gray-600 mt-2">Người mẹ (25-45t) ra quyết định, tìm kiếm giải pháp cho hệ tiêu hóa & đề kháng của con.</p>
+            </div>
+            <!-- Thẻ 2 -->
+            <div class="bg-yakult-beige p-6 rounded-3xl shadow-lg hover:shadow-2xl transition-shadow duration-300">
+                <div class="text-yakult-red">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mt-4">Người lớn (25-50t)</h3>
+                <p class="text-gray-600 mt-2">Dân văn phòng, bận rộn, stress, ăn uống thiếu điều độ, cần cân bằng hệ vi sinh đường ruột.</p>
+            </div>
+            <!-- Thẻ 3 -->
+            <div class="bg-yakult-beige p-6 rounded-3xl shadow-lg hover:shadow-2xl transition-shadow duration-300">
+                <div class="text-yakult-red">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mt-4">Người cao tuổi (55+)</h3>
+                <p class="text-gray-600 mt-2">Hệ tiêu hóa lão hóa, cần hỗ trợ hấp thu dinh dưỡng, tin tưởng thương hiệu Nhật Bản lâu đời.</p>
+            </div>
+            <!-- Thẻ 4 -->
+            <div class="bg-yakult-beige p-6 rounded-3xl shadow-lg hover:shadow-2xl transition-shadow duration-300">
+                <div class="text-yakult-red">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mt-4">Giới trẻ (Gen Z)</h3>
+                <p class="text-gray-600 mt-2">Quan tâm "Healthy Lifestyle", tin vào sản phẩm có cơ sở khoa học, coi đây là 1 phần của "wellness".</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 4: Họ quan tâm điều gì? -->
+    <div id="slide-3" class="slide grid grid-cols-1 md:grid-cols-5 gap-8 items-center bg-yakult-beige">
+        <!-- Cột đỏ -->
+        <div class="md:col-span-2 h-full bg-yakult-red text-white rounded-4xl p-10 flex flex-col justify-center shadow-2xl">
+            <h2 class="text-xl font-bold uppercase tracking-widest text-white/70">03.</h2>
+            <h1 class="text-4xl md:text-5xl font-black mt-2">Họ quan tâm điều gì?</h1>
+            <p class="text-xl mt-6 font-light">Ưu tiên số 1: Giải quyết vấn đề sức khỏe một cách đáng tin cậy.</p>
+        </div>
+        
+        <!-- Cột nội dung -->
+        <div class="md:col-span-3 space-y-6">
+            <div class="bg-white p-6 rounded-3xl shadow-lg">
+                <h3 class="text-2xl font-bold text-yakult-red">1. Hiệu quả Sức khỏe (Cốt lõi)</h3>
+                <ul class="list-disc list-inside text-gray-700 mt-2 space-y-1">
+                    <li><span class="font-bold">Tiêu hóa:</span> Giải quyết táo bón (trẻ em), đầy hơi, khó tiêu (người lớn).</li>
+                    <li><span class="font-bold">Miễn dịch:</span> Tăng đề kháng, giảm ốm vặt ("70% miễn dịch ở đường ruột").</li>
+                </ul>
+            </div>
+            <div class="bg-white p-6 rounded-3xl shadow-lg">
+                <h3 class="text-2xl font-bold text-yakult-red">2. Sự tin cậy & An toàn</h3>
+                <ul class="list-disc list-inside text-gray-700 mt-2 space-y-1">
+                    <li><span class="font-bold">Thương hiệu Nhật Bản:</span> Yên tâm tuyệt đối về chất lượng.</li>
+                    <li><span class="font-bold">Khoa học chứng minh:</span> Tin vào chủng khuẩn L. casei Shirota đã được nghiên cứu.</li>
+                </ul>
+            </div>
+            <div class="bg-white p-6 rounded-3xl shadow-lg">
+                <h3 class="text-2xl font-bold text-yakult-red">3. Yếu tố khác</h3>
+                <ul class="list-disc list-inside text-gray-700 mt-2 space-y-1">
+                    <li><span class="font-bold">Hương vị:</span> Chua ngọt đặc trưng, dễ uống (giữ chân trẻ em).</li>
+                    <li><span class="font-bold">Tiện lợi:</span> Chai 65ml định lượng chuẩn, dễ mang theo.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 5: Đối thủ đang làm gì? -->
+    <div id="slide-4" class="slide flex flex-col justify-center bg-yakult-cream">
+        <h2 class="text-xl font-bold text-yakult-red uppercase tracking-widest text-center">04.</h2>
+        <h1 class="text-4xl md:text-6xl font-black text-gray-900 mt-2 text-center">Đối thủ đang làm gì?</h1>
+        <p class="text-center text-xl text-gray-700 mt-4 max-w-3xl mx-auto">Thị trường rất năng động. Yakult kiên định với 1 vị/1 size, trong khi đối thủ...
+        </p>
+
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Đối thủ 1 -->
+            <div class="bg-white p-8 rounded-4xl shadow-xl border-4 border-yakult-red">
+                <h3 class="text-3xl font-extrabold text-yakult-red">Vinamilk Probi</h3>
+                <p class="text-lg font-bold text-gray-700 mt-2">Đối thủ "sừng sỏ" nhất</p>
+                <div class="mt-4 space-y-3">
+                    <p class="flex items-center text-lg"><span class="text-red-500 mr-3 text-2xl font-bold">→</span> <strong class="mr-2">Đa dạng hóa:</strong> Nhiều hương vị (dâu, việt quất) & kích cỡ (130ml).</p>
+                    <p class="flex items-center text-lg"><span class="text-red-500 mr-3 text-2xl font-bold">→</span> <strong class="mr-2">Marketing Mass:</strong> Quảng cáo TV rầm rộ, thông điệp "chặn virus", "tăng đề kháng".</p>
+                    <p class="flex items-center text-lg"><span class="text-red-500 mr-3 text-2xl font-bold">→</span> <strong class="mr-2">Khuyến mãi:</strong> Liên tục giảm giá, tặng kèm để cạnh tranh về giá.</p>
+                </div>
+            </div>
+            
+            <!-- Đối thủ 2 -->
+            <div class="bg-white p-8 rounded-4xl shadow-xl border-4 border-gray-300">
+                <h3 class="text-3xl font-extrabold text-gray-800">Đối thủ Gián tiếp</h3>
+                <p class="text-lg font-bold text-gray-700 mt-2">TH True Yogurt, Yomost, Fristi</p>
+                <div class="mt-4 space-y-3">
+                    <p class="flex items-center text-lg"><span class="text-gray-500 mr-3 text-2xl font-bold">→</span> <strong class="mr-2">TH True Yogurt:</strong> Cạnh tranh bằng thông điệp "Sạch", "Tự nhiên từ trang trại".</D>
+                    <p class="flex items-center text-lg"><span class="text-gray-500 mr-3 text-2xl font-bold">→</span> <strong class="mr-2">Yomost (Dutch Lady):</strong> Nhắm vào giới trẻ với thông điệp "Năng lượng", "Sảng khoái".</p>
+                    <p class="flex items-center text-lg"><span class="text-gray-500 mr-3 text-2xl font-bold">→</span> <strong class="mr-2">Fristi (Dutch Lady):</strong> Tập trung vào trẻ em với hình ảnh "Vui nhộn", hương vị trái cây.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 6: Kết luận -->
+    <div id="slide-5" class="slide flex flex-col justify-center items-center text-center bg-yakult-red text-white p-8 md:p-16 relative overflow-hidden">
+        <!-- Hiệu ứng sóng -->
+        <div class="wave-bg"></div>
+        <div class="relative z-10">
+            <h1 class="text-5xl md:text-7xl font-black tracking-tighter">Cảm ơn bạn!</h1>
+            <p class="mt-6 text-2xl md:text-3xl font-light max-w-2xl mx-auto">
+                Sức mạnh của Yakult nằm ở sự <span class="font-bold">kiên định</span>, <span class="font-bold">khoa học</span> và <span class="font-bold">uy tín</span> không thể thay thế từ Nhật Bản.
+            </p>
+        </div>
+    </div>
+
+
+    <!-- Thanh điều hướng -->
+    <div class="fixed bottom-8 right-8 z-50 flex items-center space-x-4">
+        <!-- Bộ đếm slide -->
+        <span id="slide-counter" class="text-lg font-bold text-gray-900 bg-white/70 backdrop-blur-sm px-4 py-2 rounded-full shadow-lg">1 / 6</span>
+        
+        <!-- Nút điều hướng -->
+        <div class="flex bg-white rounded-full shadow-lg">
+            <button id="prevBtn" class="p-3 text-gray-800 rounded-full hover:bg-yakult-beige disabled:opacity-50 transition-all">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+            </button>
+            <button id="nextBtn" class="p-3 text-gray-800 rounded-full hover:bg-yakult-beige disabled:opacity-50 transition-all">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript cho slide -->
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        const counterEl = document.getElementById('slide-counter');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        function showSlide(index) {
+            // Đảm bảo index nằm trong khoảng
+            if (index >= totalSlides) {
+                index = totalSlides - 1;
+            }
+            if (index < 0) {
+                index = 0;
+            }
+
+            // Thêm/xóa class
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                slide.classList.remove('previous');
+                if (i === index) {
+                    slide.classList.add('active');
+                } else if (i < index) {
+                    slide.classList.add('previous');
+                }
+            });
+
+            currentSlide = index;
+            
+            // Cập nhật bộ đếm
+            counterEl.textContent = `${currentSlide + 1} / ${totalSlides}`;
+            
+            // Vô hiệu hóa nút
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === totalSlides - 1;
+        }
+
+        // Sự kiện click
+        prevBtn.addEventListener('click', () => {
+            showSlide(currentSlide - 1);
+        });
+
+        nextBtn.addEventListener('click', () => {
+            showSlide(currentSlide + 1);
+        });
+
+        // Sự kiện bàn phím
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+                showSlide(currentSlide + 1);
+            } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                showSlide(currentSlide - 1);
+            }
+        });
+
+        // Khởi tạo slide đầu tiên
+        showSlide(0);
+    </script>
+</body>
+</html>
